@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema do Clube - Gestão Completa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <img id="logoClube" src="logo.jpeg" style="display: none;" crossorigin="anonymous">
+    <img id="logo-triangulo" src="logo-aventureiros.jpeg" style="display: none;" crossorigin="anonymous">
+
+    <div id="tela-login" class="login-overlay">
+        <div class="login-box">
+            <h2>🔐 Área da Diretoria</h2>
+            <form id="formLogin">
+                <input type="email" id="emailLogin" placeholder="E-mail" required>
+                <input type="password" id="senhaLogin" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+                <p id="msgErroLogin" style="color: red; margin-top: 10px;"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="sistema-principal" style="display: none;">
+        <header>
+            <h1>Gestão de Aventureiros 🎗️</h1>
+                <div>
+                    <button id="btnPDF" class="btn-secondary"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+                    <button id="btnNovo" class="btn-primary"><i class="fas fa-plus"></i> Novo</button>
+                    <button id="btnSair" class="btn-secondary">Sair</button>
+                </div>
+        </header>
+
+        <main>
+            <div class="table-container">
+                <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="campoBusca" placeholder="Pesquisar desbravador pelo nome...">
+            </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Idade</th>
+                            <th>Responsável</th>
+                            <th>Contato</th>
+                            <th>Endereço</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo"></tbody>
+                </table>
+                <p id="loading">Carregando...</p>
+            </div>
+        </main>
+
+        <div id="modal" class="modal-overlay">
+            <div class="modal-content">
+                <h2 id="tituloModal">Cadastrar Criança</h2>
+                <form id="formCadastro">
+                    <input type="hidden" id="idCriança">
+                    <input type="text" id="nome" placeholder="Nome Completo" required>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="idade" placeholder="Idade" required style="width: 80px;">
+                        <input type="text" id="responsavel" placeholder="Nome do Responsável" required style="flex: 1;">
+                    </div>
+                    <input type="tel" id="contato" placeholder="WhatsApp / Contato" required>
+                    <input type="text" id="endereco" placeholder="Endereço Completo" required>
+                    <div class="form-actions">
+                        <button type="button" id="btnCancelar" class="btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
